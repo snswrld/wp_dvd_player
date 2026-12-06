@@ -1,0 +1,86 @@
+.dvdiso {
+	--dv-bg: #14171c;
+	--dv-panel: #1d222a;
+	--dv-key: #2a313c;
+	--dv-key-hover: #36404e;
+	--dv-text: #e8ecf1;
+	--dv-muted: #9aa5b4;
+	--dv-accent: #5fb3a1;
+	max-width: 960px;
+	margin: 1.5em auto;
+	background: var(--dv-panel);
+	color: var(--dv-text);
+	border-radius: 10px;
+	overflow: hidden;
+	font: 15px/1.4 system-ui, sans-serif;
+}
+.dvdiso:focus-visible { outline: 2px solid var(--dv-accent); outline-offset: 2px; }
+
+.dvdiso__stage {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: #000;
+}
+.dvdiso video {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+	cursor: pointer;
+}
+.dvdiso__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: .75em;
+	background: var(--dv-bg);
+	text-align: center;
+	padding: 1em;
+}
+.dvdiso__overlay[hidden] { display: none; }
+.dvdiso__title { margin: 0; font-size: 1.4em; font-weight: 600; }
+.dvdiso__status { margin: 0; min-height: 1.4em; color: var(--dv-muted); }
+
+.dvdiso button {
+	font: inherit;
+	color: var(--dv-text);
+	background: var(--dv-key);
+	border: 0;
+	border-radius: 6px;
+	padding: .55em .9em;
+	cursor: pointer;
+}
+.dvdiso button:hover:not(:disabled) { background: var(--dv-key-hover); }
+.dvdiso button:focus-visible { outline: 2px solid var(--dv-accent); outline-offset: 1px; }
+.dvdiso button:disabled { opacity: .5; cursor: default; }
+.dvdiso__start { background: var(--dv-accent); color: #0b1512; font-weight: 600; padding: .7em 1.6em; }
+.dvdiso__start:hover:not(:disabled) { background: #7cc7b6; }
+
+.dvdiso__remote {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25em;
+	align-items: center;
+	justify-content: center;
+	padding: 1em;
+}
+.dvdiso__remote[hidden] { display: none; }
+.dvdiso__dpad {
+	display: grid;
+	grid-template-columns: repeat(3, 3em);
+	grid-template-rows: repeat(3, 3em);
+	gap: 4px;
+}
+.dvdiso__dpad button { padding: 0; }
+.dvdiso__dpad [data-cmd="up"]    { grid-area: 1 / 2; }
+.dvdiso__dpad [data-cmd="left"]  { grid-area: 2 / 1; }
+.dvdiso__dpad [data-cmd="select"]{ grid-area: 2 / 2; background: var(--dv-accent); color: #0b1512; font-weight: 600; }
+.dvdiso__dpad [data-cmd="right"] { grid-area: 2 / 3; }
+.dvdiso__dpad [data-cmd="down"]  { grid-area: 3 / 2; }
+.dvdiso__keys { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 260px; }
+
+.dvdiso:fullscreen { max-width: none; border-radius: 0; display: flex; flex-direction: column; background: #000; }
+.dvdiso:fullscreen .dvdiso__stage { flex: 1; aspect-ratio: auto; }
