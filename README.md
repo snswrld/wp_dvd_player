@@ -143,7 +143,8 @@ sudo -u dvd /opt/dvdplayer/venv/bin/pip install -r /opt/dvdplayer/requirements.t
 
 ### 4.4 MediaMTX
 
-It is not in apt. Download the `linux_amd64` (or `arm64`) tarball from the project's GitHub releases:
+It is not in apt. Download the `linux_amd64` (or `arm64`) tarball from the project's GitHub releases: 
+https://github.com/bluenviron/mediamtx
 
 ```bash
 cd /tmp
