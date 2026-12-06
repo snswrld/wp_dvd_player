@@ -82,10 +82,10 @@ README.md
 
 | Item | Value |
 |---|---|
-| Playback hostname | `dvd.senseworldindustries.live` (A record → `52.89.116.67`) |
-| WordPress site | `https://curated-crap.com` (use the exact origin visitors load) |
-| ISO URL | `https://meadowrun-us-west-2-243727611935.s3.us-west-2.amazonaws.com/media_disease.iso` |
-| Allowed ISO host | `meadowrun-us-west-2-243727611935.s3.us-west-2.amazonaws.com` |
+| Playback hostname | `Remoye VPS Debian 12) |
+| WordPress site | `YOUR WORDPRESS URL` |
+| ISO URL | `YOUR CDN STORAGE` |
+| Allowed ISO host | `FILEURL` |
 | Service user / paths | user `dvd`, `/opt/dvdplayer`, cache `/var/cache/dvdplayer` |
 
 Secrets are not recorded here. Generate one with `openssl rand -hex 32` and use the **same** value in WordPress and in `DVD_SECRET`.
