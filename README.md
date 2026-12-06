@@ -82,7 +82,7 @@ README.md
 
 | Item | Value |
 |---|---|
-| Playback hostname | `Remoye VPS Debian 12) |
+| Playback hostname | `Remote VPS Debian 12) |
 | WordPress site | `YOUR WORDPRESS URL` |
 | ISO URL | `YOUR CDN STORAGE` |
 | Allowed ISO host | `FILEURL` |
