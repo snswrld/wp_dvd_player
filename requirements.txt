@@ -1,0 +1,15 @@
+# Python dependencies for the playback service (server.py).
+# Install into a virtual environment:
+#   sudo -u dvd python3 -m venv /opt/dvdplayer/venv
+#   sudo -u dvd /opt/dvdplayer/venv/bin/pip install -r requirements.txt
+# Requires Python 3.10+ (Debian 12 ships 3.11).
+#
+# System programs the service launches (Xvfb, openbox, VLC, ffmpeg, xdotool,
+# PulseAudio) are NOT Python packages; see system-packages.txt.
+
+fastapi>=0.110,<1          # web framework; also provides the CORS middleware used
+uvicorn[standard]>=0.29,<1 # ASGI server; the [standard] extra installs "websockets", required for /ws
+httpx>=0.27,<1             # async HTTPS client for downloading the ISO
+
+# To freeze the exact versions that work on your server:
+#   sudo -u dvd /opt/dvdplayer/venv/bin/pip freeze > requirements.lock

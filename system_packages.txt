@@ -1,0 +1,39 @@
+# System packages for the DVD playback host (Debian 12).
+# Install (everything after a # is stripped first, so comments are safe):
+#   sudo apt update
+#   sed 's/#.*//' system-packages.txt | xargs sudo apt install -y
+
+# --- DVD playback ---
+vlc-bin                    # cvlc, VLC's command-line player
+vlc-plugin-base            # dvdnav input (menus), MPEG-2 decoding, core plugins
+vlc-plugin-video-output    # REQUIRED: X11 video output; without it VLC never opens a window
+                           # (if audio is missing later: sudo apt install vlc installs every plugin package)
+
+# --- Virtual display and input ---
+xvfb                       # off-screen X display, one per session
+openbox                    # window manager: gives VLC fullscreen and keyboard focus
+xdotool                    # sends keys and mouse clicks to VLC's window
+x11-utils                  # xwininfo, for debugging
+
+# --- Capture and audio ---
+ffmpeg                     # x11grab + pulse capture, H.264/Opus encode, RTSP publish
+pulseaudio                 # per-session null sink that ffmpeg records
+pulseaudio-utils           # pactl, used by the service to create and remove sinks
+
+# --- Python runtime ---
+python3-venv               # needed to create the virtualenv (see requirements.txt)
+python3-pip
+
+# --- Web front end ---
+nginx                      # reverse proxy for /api, /ws, /whep
+certbot                    # Let's Encrypt certificates
+python3-certbot-nginx      # certbot nginx plugin
+
+# --- Utilities ---
+curl
+ca-certificates
+
+# NOT from apt:
+#   MediaMTX   download the linux_amd64/arm64 tarball from the project's GitHub releases
+#              and install to /usr/local/bin/mediamtx (chmod 755). See the README.
+#   AWS CLI    only needed on whichever machine uploads the ISO to S3.

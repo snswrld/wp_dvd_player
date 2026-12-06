@@ -1,0 +1,17 @@
+# Minimal MediaMTX config: RTSP in (from ffmpeg, localhost only), WebRTC/WHEP out.
+# Parameter names match MediaMTX v1.x; check the docs if your version differs.
+
+rtsp: yes
+rtspAddress: 127.0.0.1:8554
+rtmp: no
+hls: no
+srt: no
+
+webrtc: yes
+webrtcAddress: 127.0.0.1:8889          # Caddy/nginx proxies /whep/ here
+webrtcAllowOrigin: 'https://YOUR-WORDPRESS-SITE.example'
+webrtcLocalUDPAddress: :8189           # open UDP 8189 in your firewall
+webrtcAdditionalHosts: ['YOUR.VPS.PUBLIC.IP']
+
+paths:
+  all_others:
