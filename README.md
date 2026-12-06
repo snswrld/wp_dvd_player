@@ -156,7 +156,7 @@ sudo chmod 644 /etc/mediamtx.yml
 
 Edit `/etc/mediamtx.yml`:
 
-- `webrtcAllowOrigins`: your WordPress origin (e.g. `['https://curated-crap.com']`).
+- `webrtcAllowOrigins`: your WordPress origin (e.g. `['hYOUR WORDPRESS INSTALL']`).
 - `webrtcAdditionalHosts`: the VPS public IP. **Required**, otherwise MediaMTX advertises only its private address and the connection times out.
 
 > The binary must be executable by the `dvd` user. A systemd status of `203/EXEC` means it is missing or not `chmod 755`.
@@ -204,8 +204,8 @@ User=dvd
 WorkingDirectory=/opt/dvdplayer
 Environment=XDG_RUNTIME_DIR=/run/dvd
 Environment=DVD_SECRET=PASTE_THE_HEX_SECRET
-Environment=DVD_ALLOWED_HOSTS=meadowrun-us-west-2-243727611935.s3.us-west-2.amazonaws.com
-Environment=DVD_ALLOWED_ORIGINS=https://curated-crap.com
+Environment=DVD_ALLOWED_HOSTS=YOUR CDN
+Environment=DVD_ALLOWED_ORIGINS=YOUR WORDPRESS URL
 ExecStart=/opt/dvdplayer/venv/bin/uvicorn server:app --host 127.0.0.1 --port 8000
 Restart=always
 [Install]
@@ -227,7 +227,7 @@ sudo systemctl status dvd-pulse mediamtx dvd-service --no-pager
 ```nginx
 server {
     listen 80;
-    server_name dvd.senseworldindustries.live;
+    server_name FQDN OF VPS;
 
     location /api/ {
         proxy_pass http://127.0.0.1:8000;
@@ -253,13 +253,13 @@ server {
 ```bash
 sudo ln -s /etc/nginx/sites-available/dvd /etc/nginx/sites-enabled/dvd
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d dvd.senseworldindustries.live      # choose the HTTP→HTTPS redirect
+sudo certbot --nginx -d dnd.your VPS domain name      # choose the HTTP→HTTPS redirect
 ```
 
 Smoke test (a JSON "No such session" 404 means DNS, TLS, nginx and the Python service all work):
 
 ```bash
-curl -i "https://dvd.senseworldindustries.live/api/session/x?key=y"
+curl -i "https://dvd.your VPS domain name/api/session/x?key=y"
 ```
 
 ### 4.7 The ISO in S3
@@ -278,7 +278,7 @@ curl -i "https://dvd.senseworldindustries.live/api/session/x?key=y"
 
 1. Zip the `dvd-iso-player` **folder** (the zip's top level must be that folder) and upload it via Plugins → Add New → Upload Plugin. Activate it.
 2. Settings → **DVD ISO Player**:
-   - Playback service URL: `https://dvd.senseworldindustries.live`
+   - Playback service URL: `https://dvd.ypur VPS domain name`
    - Shared secret: identical to `DVD_SECRET`
    - Optionally require login, and adjust the token lifetime.
 3. Add the shortcode to a page:
